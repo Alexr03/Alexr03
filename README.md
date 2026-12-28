@@ -1,20 +1,40 @@
-<a href="https://x3.dev"><picture><source media="(max-width: 600px)" srcset="./art/hero-phone.svg"><img alt="x3Dev, Alex Redding. I build the panel that runs game servers, keep a roleplay network online, and make GTA VI do things it didn’t ship with." src="./art/hero.svg" width="100%"></picture></a>
+<a href="https://x3.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="./art/x3dev-dark.svg"><img alt="x3Dev" src="./art/x3dev-light.svg" width="100%"></picture></a>
 
-I’m a software engineer. By day I write .NET at Legal & General Investment Management. The rest of the time I work on the things below, and [x3.dev](https://x3.dev) shows them properly.
+<!-- days -->
 
-<a href="https://x3.dev/tcadmin"><picture><source media="(max-width: 600px)" srcset="./art/tcadmin-phone.webp"><img alt="TCAdmin. The control panel game server hosts run their business on. I’ve worked on it since 2015 and kickstarted version 3." src="./art/tcadmin.webp" width="100%"></picture></a>
+<sub>Drawn in my 375 busiest days on GitHub, the brighter the busier. 9,176 contributions since 2015.</sub>
 
-<a href="https://x3.dev/strp"><picture><source media="(max-width: 600px)" srcset="./art/strp-phone.webp"><img alt="STRP. Four roleplay servers by Space Turtles. I’m DevOps on the crew, and I built the police radio and the MDT." src="./art/strp.webp" width="100%"></picture></a>
+<!-- /days -->
 
-<a href="https://x3.dev/x3gps"><picture><source media="(max-width: 600px)" srcset="./art/x3gps-phone.webp"><img alt="x3GPS. A GTA VI mod that lets the GPS take the sensible way, and paints arrows on the road." src="./art/x3gps.webp" width="100%"></picture></a>
+I’m Alex Redding, a software engineer. By day I write .NET at Legal & General Investment Management. The rest of the time I build the panel that runs game servers, keep a roleplay network online, and make GTA VI do things it didn’t ship with. The long version is at **[x3.dev](https://x3.dev)**.
 
-<a href="https://x3.dev/x3inferno"><img alt="x3Inferno. A GTA VI mod that makes crashed planes burn." src="./art/x3inferno.webp" width="50%"></a><a href="https://x3.dev/x3vice"><img alt="x3Vice. A mod menu and trainer for GTA VI." src="./art/x3vice.webp" width="50%"></a><a href="https://x3.dev/squawk"><img alt="Squawk. An air traffic control game with real London airports." src="./art/squawk.webp" width="50%"></a><a href="https://x3.dev/layerlift"><img alt="LayerLift. Turns a flat logo into a multi-colour 3D print." src="./art/layerlift.webp" width="50%"></a>
+<img align="right" width="24%" alt="" src="./art/tcadmin.svg">
 
-### The mods folder
+### [TCAdmin](https://x3.dev/tcadmin)
+
+The control panel game server hosts run their business on. I started working on it on 29 October 2015, wrote add-ons for version 2, then kickstarted version 3 and redid [the website](https://www.tcadmin.com).
+
+`C#` `Blazor` `.NET 10`
+
+<img align="right" width="17%" alt="Space Turtles logo: a turtle in a space suit" src="./art/strp.webp">
+
+### [STRP](https://x3.dev/strp)
+
+Four roleplay servers by Space Turtles, on GTA V and Hogwarts Legacy. I’m DevOps on the crew, and I built the radio the police talk over and the computer in their cars.
+
+`Svelte` `TypeScript` `Lua` `FiveM`
+
+<img align="right" width="24%" alt="Two routes to the same pin: the game’s goes round the block, x3GPS goes straight there" src="./art/x3gps.svg">
+
+### [GTA VI mods](https://x3.dev/#work)
+
+x3GPS lets the game’s GPS take the sensible way and paints arrows on the road. The others add a console, a trainer, plane crashes that keep burning, and web pages on the TVs.
+
+`C++` `Rust` `DirectX 12`
 
 <!-- mods -->
 
-Seven GTA VI mods, all open source, downloaded **40,505** times so far.
+There are seven of them so far, all open source, downloaded **40,505** times.
 
 | Mod | Downloads | Latest | What it does |
 | :-- | --: | :-- | :-- |
@@ -27,6 +47,12 @@ Seven GTA VI mods, all open source, downloaded **40,505** times so far.
 | [**x3CEF**](https://github.com/Alexr03/x3CEF) |  | source | The Chromium browser underneath x3TV |
 
 <!-- /mods -->
+
+### Also mine
+
+- **[Squawk](https://x3.dev/squawk)**, an air traffic control game with five real London airports and real days of flights.
+- **[LayerLift](https://x3.dev/layerlift)**, which turns a flat logo into a multi-colour 3D print.
+- **[TCAdmin 2 modules](https://github.com/Alexr03?tab=repositories&q=TCAdmin)**, from backups to subdomains, all public.
 
 <details>
 <summary>Press <kbd>F8</kbd> for the console</summary>
@@ -49,8 +75,8 @@ Seven GTA VI mods, all open source, downloaded **40,505** times so far.
 
 <!-- /console -->
 
-It’s a real one at [x3.dev](https://x3.dev). Press F8 there and type `help`.
+There’s a real one on [x3.dev](https://x3.dev). Press F8 there and type `help`.
 
 </details>
 
-**Say hello:** [x3.dev/#contact](https://x3.dev/#contact), [Discord](https://discord.com/users/183270722548793344) or [LinkedIn](https://www.linkedin.com/in/alex-redding-789469185/)
+[Say hello](https://x3.dev/#contact) · [Discord](https://discord.com/users/183270722548793344) · [LinkedIn](https://www.linkedin.com/in/alex-redding-789469185/)

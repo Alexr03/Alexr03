@@ -1,7 +1,7 @@
-// Run every day by .github/workflows/main.yml: asks GitHub for new numbers, then redraws art/hero*.svg and
+// Run every day by .github/workflows/main.yml: asks GitHub for new numbers, then redraws art/x3dev-*.svg and
 // the parts of the README between the <!-- name --> marks. Without an answer it keeps what was there.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { hero } from './hero.mjs';
+import { BUSY, hero, unpack } from './hero.mjs';
 
 const USER = 'Alexr03';
 const MODS = {
@@ -63,7 +63,7 @@ if (token) {
 	writeFileSync(here('mods.json'), JSON.stringify(mods, null, '\t') + '\n');
 }
 
-for (const phone of [false, true]) writeFileSync(here(`../art/hero${phone ? '-phone' : ''}.svg`), hero(days, phone));
+for (const look of ['dark', 'light']) writeFileSync(here(`../art/x3dev-${look}.svg`), hero(days, look));
 
 const uk = (n) => n.toLocaleString('en-GB');
 const total = Object.values(mods).reduce((n, m) => n + m.downloads, 0);
@@ -72,13 +72,14 @@ const rows = Object.entries(MODS).map(([name, what]) => {
 	const to = STORY.includes(name) ? `https://x3.dev/${name.toLowerCase()}` : `https://github.com/${USER}/${name}`;
 	return `| [**${name}**](${to}) | ${m.downloads ? uk(m.downloads) : ''} | ${last ? `[${last.tag}](https://github.com/${USER}/${name}/releases/latest)` : 'source'} | ${what} |`;
 });
-const table = `Seven GTA VI mods, all open source, downloaded **${uk(total)}** times so far.\n\n| Mod | Downloads | Latest | What it does |\n| :-- | --: | :-- | :-- |\n${rows.join('\n')}`;
+const said = `<sub>Drawn in my ${BUSY} busiest days on GitHub, the brighter the busier. ${uk(unpack(days).reduce((a, b) => a + b, 0))} contributions since 2015.</sub>`;
+const table = `There are seven of them so far, all open source, downloaded **${uk(total)}** times.\n\n| Mod | Downloads | Latest | What it does |\n| :-- | --: | :-- | :-- |\n${rows.join('\n')}`;
 
 const log = Object.entries(mods).flatMap(([name, m]) => m.releases.map((r) => ({ name, ...r }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10).reverse();
 const console_ = `\`\`\`\n${log.map((r) => `${r.date}  ${r.name.padEnd(9)}  ${r.tag} released`).join('\n')}\n> _\n\`\`\``;
 
 let page = readFileSync(here('../README.md'), 'utf8');
-for (const [mark, body] of Object.entries({ mods: table, console: console_ })) {
+for (const [mark, body] of Object.entries({ days: said, mods: table, console: console_ })) {
 	const next = page.replace(new RegExp(`(<!-- ${mark} -->)[\\s\\S]*?(<!-- /${mark} -->)`), (_, a, b) => `${a}\n\n${body}\n\n${b}`);
 	if (!next.includes(body)) throw new Error(`README.md has no <!-- ${mark} --> marks`);
 	page = next;

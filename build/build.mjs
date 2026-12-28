@@ -1,19 +1,10 @@
-// Run every day by .github/workflows/main.yml: asks GitHub for new numbers, then redraws art/x3dev-*.svg and
-// the parts of the README between the <!-- name --> marks. Without an answer it keeps what was there.
+// Run every day by .github/workflows/main.yml: asks GitHub for new numbers, then redraws art/ and the alt text
+// in the README. Without an answer it keeps the numbers it had.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { BUSY, hero, unpack } from './hero.mjs';
+import { draw } from './fetch.mjs';
 
 const USER = 'Alexr03';
-const MODS = {
-	x3GPS: 'Routes that make sense, arrows on the road',
-	x3Vice: 'Mod menu and trainer, in Rust',
-	x3Inferno: 'Crashed planes burn for three minutes',
-	x3Console: 'Every mod’s log, live, on F8',
-	x3QoL: 'Radio keys, a nap anywhere, first person on F5',
-	x3TV: 'Any web page on the TVs in the game',
-	x3CEF: 'The Chromium browser underneath x3TV'
-};
-const STORY = ['x3GPS', 'x3Vice', 'x3Inferno', 'x3Console', 'x3QoL']; // these have a page on x3.dev
+const MODS = ['x3GPS', 'x3Vice', 'x3Inferno', 'x3Console', 'x3QoL', 'x3TV', 'x3CEF'];
 const here = (f) => new URL(f, import.meta.url);
 const read = (f) => JSON.parse(readFileSync(here(f), 'utf8'));
 const token = process.env.GITHUB_TOKEN;
@@ -52,7 +43,7 @@ if (token) {
 	} catch (e) {
 		console.warn('Keeping the old calendar:', e.message);
 	}
-	for (const name of Object.keys(MODS)) {
+	for (const name of MODS) {
 		try {
 			const list = (await ask(`repos/${USER}/${name}/releases?per_page=100`)).filter((r) => !r.draft);
 			mods[name] = { downloads: list.reduce((s, r) => s + r.assets.reduce((n, a) => n + a.download_count, 0), 0), releases: list.map((r) => ({ tag: r.tag_name, date: r.published_at.slice(0, 10) })) };
@@ -63,25 +54,37 @@ if (token) {
 	writeFileSync(here('mods.json'), JSON.stringify(mods, null, '\t') + '\n');
 }
 
-for (const look of ['dark', 'light']) writeFileSync(here(`../art/x3dev-${look}.svg`), hero(days, look));
-
 const uk = (n) => n.toLocaleString('en-GB');
-const total = Object.values(mods).reduce((n, m) => n + m.downloads, 0);
-const rows = Object.entries(MODS).map(([name, what]) => {
-	const m = mods[name], last = m.releases[0];
-	const to = STORY.includes(name) ? `https://x3.dev/${name.toLowerCase()}` : `https://github.com/${USER}/${name}`;
-	return `| [**${name}**](${to}) | ${m.downloads ? uk(m.downloads) : ''} | ${last ? `[${last.tag}](https://github.com/${USER}/${name}/releases/latest)` : 'source'} | ${what} |`;
-});
-const said = `<sub>Drawn in my ${BUSY} busiest days on GitHub, stronger colour for busier ones. ${uk(unpack(days).reduce((a, b) => a + b, 0))} contributions since 2015.</sub>`;
-const table = `There are seven of them so far, all open source, downloaded **${uk(total)}** times.\n\n| Mod | Downloads | Latest | What it does |\n| :-- | --: | :-- | :-- |\n${rows.join('\n')}`;
+const long = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const contributions = Object.values(days).flatMap((y) => y.split(' ').filter(Boolean)).reduce((n, p) => n + +p.split(':').at(-1), 0);
+const downloads = MODS.reduce((n, m) => n + mods[m].downloads, 0);
+const [last] = MODS.flatMap((name) => mods[name].releases.map((r) => ({ name, ...r }))).sort((a, b) => b.date.localeCompare(a.date));
 
-const log = Object.entries(mods).flatMap(([name, m]) => m.releases.map((r) => ({ name, ...r }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10).reverse();
-const console_ = `\`\`\`\n${log.map((r) => `${r.date}  ${r.name.padEnd(9)}  ${r.tag} released`).join('\n')}\n> _\n\`\`\``;
-
-let page = readFileSync(here('../README.md'), 'utf8');
-for (const [mark, body] of Object.entries({ days: said, mods: table, console: console_ })) {
-	const next = page.replace(new RegExp(`(<!-- ${mark} -->)[\\s\\S]*?(<!-- /${mark} -->)`), (_, a, b) => `${a}\n\n${body}\n\n${b}`);
-	if (!next.includes(body)) throw new Error(`README.md has no <!-- ${mark} --> marks`);
-	page = next;
+/** Since 29 October 2015, the day I started working on TCAdmin. */
+function uptime(now = new Date()) {
+	let years = now.getUTCFullYear() - 2015;
+	if (now < Date.UTC(2015 + years, 9, 29)) years--;
+	const rest = Math.floor((now - Date.UTC(2015 + years, 9, 29)) / 864e5);
+	return `${years} years, ${rest} day${rest === 1 ? '' : 's'} since I started on TCAdmin`;
 }
-writeFileSync(here('../README.md'), page);
+
+const rows = [
+	['Uptime', uptime()],
+	['Day job', '.NET at Legal & General Investment Management'],
+	['Panel', 'TCAdmin, where I kickstarted version 3'],
+	['Servers', 'STRP. DevOps, the police radio and the MDT'],
+	['Mods', `${MODS.length} for GTA VI, ${uk(downloads)} downloads`],
+	['Latest', `${last.name} ${last.tag}, ${long(last.date)}`],
+	['Games', 'Squawk, air traffic control over London'],
+	['Tools', 'LayerLift, flat logos into 3D prints'],
+	['Languages', 'C#, C++, Rust, TypeScript, Lua, Python'],
+	['Homelab', 'Proxmox, k3s, Flux'],
+	['GitHub', `${uk(contributions)} contributions since 2015`]
+];
+for (const look of ['dark', 'light']) for (const phone of [false, true]) writeFileSync(here(`../art/x3fetch-${look}${phone ? '-phone' : ''}.svg`), draw(rows, look, phone));
+
+// the same words for anyone who can't see the picture
+const alt = `alex@x3.dev. ${rows.map(([k, v]) => `${k}: ${v}`).join('. ')}.`.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const page = readFileSync(here('../README.md'), 'utf8');
+if (!/ alt="alex@[^"]*"/.test(page)) throw new Error('README.md has no x3fetch picture');
+writeFileSync(here('../README.md'), page.replace(/ alt="alex@[^"]*"/, () => ` alt="${alt}"`));

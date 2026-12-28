@@ -16,15 +16,15 @@ I’m a software engineer. By day I write .NET at Legal & General Investment Man
 
 Seven GTA VI mods, all open source, downloaded **40,505** times so far.
 
-| Mod | What it does | Latest | Downloads |
-| :-- | :-- | :-- | --: |
-| [**x3GPS**](https://x3.dev/x3gps) | Routes that make sense, arrows on the road | [v0.4.0](https://github.com/Alexr03/x3GPS/releases/latest) | 38,117 |
-| [**x3Vice**](https://x3.dev/x3vice) | Mod menu and trainer, in Rust | [v0.5.0](https://github.com/Alexr03/x3Vice/releases/latest) | 1,348 |
-| [**x3Inferno**](https://x3.dev/x3inferno) | Crashed planes burn for three minutes | [v0.1.0](https://github.com/Alexr03/x3Inferno/releases/latest) | 756 |
-| [**x3Console**](https://x3.dev/x3console) | Every mod’s log, live, on F8 | [v0.1.1](https://github.com/Alexr03/x3Console/releases/latest) | 284 |
-| [**x3QoL**](https://x3.dev/x3qol) | Radio keys, a nap anywhere, first person on F5 | from source |  |
-| [**x3TV**](https://github.com/Alexr03/x3TV) | Any web page on the TVs in the game | from source |  |
-| [**x3CEF**](https://github.com/Alexr03/x3CEF) | The Chromium browser underneath x3TV | from source |  |
+| Mod | Downloads | Latest | What it does |
+| :-- | --: | :-- | :-- |
+| [**x3GPS**](https://x3.dev/x3gps) | 38,117 | [v0.4.0](https://github.com/Alexr03/x3GPS/releases/latest) | Routes that make sense, arrows on the road |
+| [**x3Vice**](https://x3.dev/x3vice) | 1,348 | [v0.5.0](https://github.com/Alexr03/x3Vice/releases/latest) | Mod menu and trainer, in Rust |
+| [**x3Inferno**](https://x3.dev/x3inferno) | 756 | [v0.1.0](https://github.com/Alexr03/x3Inferno/releases/latest) | Crashed planes burn for three minutes |
+| [**x3Console**](https://x3.dev/x3console) | 284 | [v0.1.1](https://github.com/Alexr03/x3Console/releases/latest) | Every mod’s log, live, on F8 |
+| [**x3QoL**](https://x3.dev/x3qol) |  | source | Radio keys, a nap anywhere, first person on F5 |
+| [**x3TV**](https://github.com/Alexr03/x3TV) |  | source | Any web page on the TVs in the game |
+| [**x3CEF**](https://github.com/Alexr03/x3CEF) |  | source | The Chromium browser underneath x3TV |
 
 <!-- /mods -->
 

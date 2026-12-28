@@ -70,9 +70,9 @@ const total = Object.values(mods).reduce((n, m) => n + m.downloads, 0);
 const rows = Object.entries(MODS).map(([name, what]) => {
 	const m = mods[name], last = m.releases[0];
 	const to = STORY.includes(name) ? `https://x3.dev/${name.toLowerCase()}` : `https://github.com/${USER}/${name}`;
-	return `| [**${name}**](${to}) | ${what} | ${last ? `[${last.tag}](https://github.com/${USER}/${name}/releases/latest)` : 'from source'} | ${m.downloads ? uk(m.downloads) : ''} |`;
+	return `| [**${name}**](${to}) | ${m.downloads ? uk(m.downloads) : ''} | ${last ? `[${last.tag}](https://github.com/${USER}/${name}/releases/latest)` : 'source'} | ${what} |`;
 });
-const table = `Seven GTA VI mods, all open source, downloaded **${uk(total)}** times so far.\n\n| Mod | What it does | Latest | Downloads |\n| :-- | :-- | :-- | --: |\n${rows.join('\n')}`;
+const table = `Seven GTA VI mods, all open source, downloaded **${uk(total)}** times so far.\n\n| Mod | Downloads | Latest | What it does |\n| :-- | --: | :-- | :-- |\n${rows.join('\n')}`;
 
 const log = Object.entries(mods).flatMap(([name, m]) => m.releases.map((r) => ({ name, ...r }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10).reverse();
 const console_ = `\`\`\`\n${log.map((r) => `${r.date}  ${r.name.padEnd(9)}  ${r.tag} released`).join('\n')}\n> _\n\`\`\``;

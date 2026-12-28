@@ -1,6 +1,6 @@
 {
 	"x3GPS": {
-		"downloads": 38117,
+		"downloads": 38704,
 		"releases": [
 			{
 				"tag": "v0.4.0",
@@ -40,7 +40,7 @@
 		]
 	},
 	"x3Vice": {
-		"downloads": 1348,
+		"downloads": 1361,
 		"releases": [
 			{
 				"tag": "v0.5.0",
@@ -75,7 +75,7 @@
 		]
 	},
 	"x3Inferno": {
-		"downloads": 756,
+		"downloads": 762,
 		"releases": [
 			{
 				"tag": "v0.1.0",
@@ -85,7 +85,7 @@
 		]
 	},
 	"x3Console": {
-		"downloads": 284,
+		"downloads": 286,
 		"releases": [
 			{
 				"tag": "v0.1.1",

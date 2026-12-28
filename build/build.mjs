@@ -124,14 +124,13 @@ const items = [
 	[0, 'layerlift', 'Flat logos into multi-colour 3D prints', 'Logos into 3D prints'],
 	[0, 'homelab', 'Proxmox, k3s and Flux. x3.dev runs on it', 'x3.dev runs on it']
 ];
-const log = TOLD.flatMap((name) => (mods[name]?.releases ?? []).map((r) => ({ name, ...r }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8).reverse().map((r) => ({
+const log = TOLD.flatMap((name) => (mods[name]?.releases ?? []).map((r) => ({ name, ...r }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5).reverse().map((r) => ({
 	...r,
 	date: new Date(r.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' }).replace('Sept', 'Sep')
 }));
 
 const commands = [fetched(rows), graph(years), tree(items), tail(log)];
-for (const look of ['dark', 'light']) for (const phone of [false, true])
-	writeFileSync(here(`../art/terminal-${look}${phone ? '-phone' : ''}.svg`), session(commands, look, phone));
+for (const look of ['dark', 'light', 'phone']) writeFileSync(here(`../art/terminal-${look}.svg`), session(commands, look));
 
 // the same words for anyone who can't see the picture
 const words = [

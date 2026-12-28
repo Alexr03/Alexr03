@@ -2,7 +2,7 @@
 
 <!-- days -->
 
-<sub>Drawn in my 375 busiest days on GitHub, the brighter the busier. 9,176 contributions since 2015.</sub>
+<sub>Drawn in my 375 busiest days on GitHub, stronger colour for busier ones. 9,176 contributions since 2015.</sub>
 
 <!-- /days -->
 
@@ -16,7 +16,7 @@ The control panel game server hosts run their business on. I started working on 
 
 `C#` `Blazor` `.NET 10`
 
-<img align="right" width="17%" alt="Space Turtles logo: a turtle in a space suit" src="./art/strp.webp">
+<img align="right" width="17%" alt="Space Turtles logo: a turtle in a space suit" src="./art/turtle.webp">
 
 ### [STRP](https://x3.dev/strp)
 

@@ -72,7 +72,7 @@ const rows = Object.entries(MODS).map(([name, what]) => {
 	const to = STORY.includes(name) ? `https://x3.dev/${name.toLowerCase()}` : `https://github.com/${USER}/${name}`;
 	return `| [**${name}**](${to}) | ${m.downloads ? uk(m.downloads) : ''} | ${last ? `[${last.tag}](https://github.com/${USER}/${name}/releases/latest)` : 'source'} | ${what} |`;
 });
-const said = `<sub>Drawn in my ${BUSY} busiest days on GitHub, the brighter the busier. ${uk(unpack(days).reduce((a, b) => a + b, 0))} contributions since 2015.</sub>`;
+const said = `<sub>Drawn in my ${BUSY} busiest days on GitHub, stronger colour for busier ones. ${uk(unpack(days).reduce((a, b) => a + b, 0))} contributions since 2015.</sub>`;
 const table = `There are seven of them so far, all open source, downloaded **${uk(total)}** times.\n\n| Mod | Downloads | Latest | What it does |\n| :-- | --: | :-- | :-- |\n${rows.join('\n')}`;
 
 const log = Object.entries(mods).flatMap(([name, m]) => m.releases.map((r) => ({ name, ...r }))).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10).reverse();

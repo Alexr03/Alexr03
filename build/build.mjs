@@ -130,14 +130,14 @@ const log = TOLD.flatMap((name) => (mods[name]?.releases ?? []).map((r) => ({ na
 }));
 
 // A browser starts a picture's clock when it scrolls into view, so each one only waits for what's on screen with it.
-const screens = [['x3fetch', fetched, rows, 500], ['x3graph', graph, years, 2600], ['projects', tree, items, 700], ['releases', tail, log, 700]];
+const screens = [['fetch', fetched, rows, 500], ['graph', graph, years, 2600], ['projects', tree, items, 700], ['releases', tail, log, 700]];
 for (const look of ['dark', 'light']) for (const phone of [false, true]) for (const [name, make, what, wait] of screens)
 	writeFileSync(here(`../art/${name}-${look}${phone ? '-phone' : ''}.svg`), make(what, look, phone, wait));
 
 // the same words for anyone who can't see the pictures
 const alts = {
-	x3fetch: rows.map(([k, v]) => `${k}: ${v}`),
-	x3graph: ['Contributions on GitHub', ...years.map(({ year, weeks }) => `${year}: ${uk(weeks.reduce((a, b) => a + b, 0))}`)],
+	fetch: rows.map(([k, v]) => `${k}: ${v}`),
+	graph: ['Contributions on GitHub', ...years.map(({ year, weeks }) => `${year}: ${uk(weeks.reduce((a, b) => a + b, 0))}`)],
 	projects: items.map(([, name, words]) => `${name}: ${words}`),
 	releases: log.map((r) => `${r.date}, ${r.name} ${r.tag}${r.note ? `, ${r.note}` : ''}`)
 };

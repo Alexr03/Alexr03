@@ -59,7 +59,7 @@ export function draw(rows, look, phone) {
 	for (let y = 0; y < 14; y++) {
 		let row = '';
 		for (const [name, at, fill] of [['x', 0, c.blue], [3, 12, c.three]])
-			for (const m of MARK[name][y].matchAll(/#+/g)) row += `<path fill="${fill}" d="M${r(mx + (at + m.index) * px)} ${r(my + y * py)}h${r(m[0].length * px)}v${r(py + 0.3)}h${r(-m[0].length * px)}z"/>`;
+			for (const m of MARK[name][y].matchAll(/#+/g)) row += `<path fill="${fill}" d="M${r(mx + (at + m.index) * px)} ${r(my + y * py)}h${r(m[0].length * px)}v${r(py + (y < 13 ? 1 : 0))}h${r(-m[0].length * px)}z"/>`;
 		line(row, 45);
 	}
 	if (!phone) when = start; // side by side, so they come down together

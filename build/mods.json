@@ -4,31 +4,38 @@
 		"releases": [
 			{
 				"tag": "v0.4.0",
-				"date": "2026-12-27"
+				"date": "2026-12-27",
+				"note": "Floating arrows over turns"
 			},
 			{
 				"tag": "v0.3.3",
-				"date": "2026-12-24"
+				"date": "2026-12-24",
+				"note": "Arrows on mission routes"
 			},
 			{
 				"tag": "v0.3.2",
-				"date": "2026-12-21"
+				"date": "2026-12-21",
+				"note": "No tick beside PandaMart v7"
 			},
 			{
 				"tag": "v0.3.1",
-				"date": "2026-12-19"
+				"date": "2026-12-19",
+				"note": "Ticks from ViceHook when it is loaded"
 			},
 			{
 				"tag": "v0.3.0",
-				"date": "2026-12-19"
+				"date": "2026-12-19",
+				"note": "Route arrows on the road"
 			},
 			{
 				"tag": "v0.2.0",
-				"date": "2026-12-15"
+				"date": "2026-12-15",
+				"note": ""
 			},
 			{
 				"tag": "v0.1.0",
-				"date": "2026-12-09"
+				"date": "2026-12-09",
+				"note": ""
 			}
 		]
 	},
@@ -37,27 +44,33 @@
 		"releases": [
 			{
 				"tag": "v0.5.0",
-				"date": "2026-12-12"
+				"date": "2026-12-12",
+				"note": ""
 			},
 			{
 				"tag": "v0.4.1",
-				"date": "2026-12-08"
+				"date": "2026-12-08",
+				"note": ""
 			},
 			{
 				"tag": "v0.4.0",
-				"date": "2026-12-08"
+				"date": "2026-12-08",
+				"note": ""
 			},
 			{
 				"tag": "v0.3.0",
-				"date": "2026-12-07"
+				"date": "2026-12-07",
+				"note": ""
 			},
 			{
 				"tag": "v0.2.0",
-				"date": "2026-12-07"
+				"date": "2026-12-07",
+				"note": ""
 			},
 			{
 				"tag": "v0.1.0",
-				"date": "2026-12-07"
+				"date": "2026-12-07",
+				"note": ""
 			}
 		]
 	},
@@ -66,7 +79,8 @@
 		"releases": [
 			{
 				"tag": "v0.1.0",
-				"date": "2026-12-20"
+				"date": "2026-12-20",
+				"note": "A crashed plane's wreck burns"
 			}
 		]
 	},
@@ -75,11 +89,13 @@
 		"releases": [
 			{
 				"tag": "v0.1.1",
-				"date": "2026-12-21"
+				"date": "2026-12-21",
+				"note": "Other programs' hotkeys work while the console is open"
 			},
 			{
 				"tag": "v0.1.0",
-				"date": "2026-12-21"
+				"date": "2026-12-21",
+				"note": "F8 drops a console from the top of the game"
 			}
 		]
 	},
@@ -94,5 +110,65 @@
 	"x3CEF": {
 		"downloads": 0,
 		"releases": []
+	},
+	"LayerLift": {
+		"downloads": 0,
+		"releases": [
+			{
+				"tag": "v0.6.1-beta",
+				"date": "2026-10-20",
+				"note": ""
+			},
+			{
+				"tag": "v0.6.0-beta",
+				"date": "2026-09-23",
+				"note": ""
+			},
+			{
+				"tag": "v0.5.2-beta",
+				"date": "2026-09-23",
+				"note": ""
+			},
+			{
+				"tag": "v0.5.1-beta",
+				"date": "2026-09-23",
+				"note": ""
+			},
+			{
+				"tag": "v0.5.0-beta",
+				"date": "2026-09-23",
+				"note": ""
+			},
+			{
+				"tag": "v0.4.0-beta",
+				"date": "2026-09-23",
+				"note": ""
+			},
+			{
+				"tag": "v0.3.0-beta",
+				"date": "2026-09-23",
+				"note": ""
+			},
+			{
+				"tag": "v0.2.1-beta",
+				"date": "2026-09-23",
+				"note": ""
+			},
+			{
+				"tag": "v0.2.0-beta",
+				"date": "2026-09-23",
+				"note": ""
+			},
+			{
+				"tag": "v0.1.0-beta",
+				"date": "2026-09-23",
+				"note": ""
+			},
+			{
+				"tag": "v0.0.1-beta",
+				"date": "2026-09-23",
+				"note": ""
+			}
+		]
 	}
 }

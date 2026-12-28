@@ -1,7 +1,7 @@
 // Run every day by .github/workflows/main.yml: asks GitHub for new numbers, then redraws art/ and the alt text
 // in the README. Without an answer it keeps the numbers it had.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { fetched, graph, tail, tree } from './terminal.mjs';
+import { fetched, graph, session, tail, tree } from './terminal.mjs';
 
 const USER = 'Alexr03';
 const MODS = ['x3GPS', 'x3Vice', 'x3Inferno', 'x3Console', 'x3QoL', 'x3TV', 'x3CEF'];
@@ -129,23 +129,18 @@ const log = TOLD.flatMap((name) => (mods[name]?.releases ?? []).map((r) => ({ na
 	date: new Date(r.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' }).replace('Sept', 'Sep')
 }));
 
-// A browser starts a picture's clock when it scrolls into view, so each one only waits for what's on screen with it.
-const screens = [['fetch', fetched, rows, 500], ['graph', graph, years, 2600], ['projects', tree, items, 700], ['releases', tail, log, 700]];
-for (const look of ['dark', 'light']) for (const phone of [false, true]) for (const [name, make, what, wait] of screens)
-	writeFileSync(here(`../art/${name}-${look}${phone ? '-phone' : ''}.svg`), make(what, look, phone, wait));
+const commands = [fetched(rows), graph(years), tree(items), tail(log)];
+for (const look of ['dark', 'light']) for (const phone of [false, true])
+	writeFileSync(here(`../art/terminal-${look}${phone ? '-phone' : ''}.svg`), session(commands, look, phone));
 
-// the same words for anyone who can't see the pictures
-const alts = {
-	fetch: rows.map(([k, v]) => `${k}: ${v}`),
-	graph: ['Contributions on GitHub', ...years.map(({ year, weeks }) => `${year}: ${uk(weeks.reduce((a, b) => a + b, 0))}`)],
-	projects: items.map(([, name, words]) => `${name}: ${words}`),
-	releases: log.map((r) => `${r.date}, ${r.name} ${r.tag}${r.note ? `, ${r.note}` : ''}`)
-};
-let page = readFileSync(here('../README.md'), 'utf8');
-for (const [name, words] of Object.entries(alts)) {
-	const said = words.join('. ').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-	const find = new RegExp(`(<img [^>]*?alt=")[^"]*("[^>]*art/${name}-light\\.svg")`);
-	if (!find.test(page)) throw new Error(`README.md has no ${name} picture`);
-	page = page.replace(find, (_, a, b) => a + said + b);
-}
-writeFileSync(here('../README.md'), page);
+// the same words for anyone who can't see the picture
+const words = [
+	...rows.map(([k, v]) => `${k}: ${v}`),
+	...items.map(([, name, what]) => `${name}: ${what}`),
+	...log.map((r) => `${r.date}, ${r.name} ${r.tag}${r.note ? `, ${r.note}` : ''}`)
+];
+const said = `A terminal. ${words.join('. ')}`.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const page = readFileSync(here('../README.md'), 'utf8');
+const find = /(<img [^>]*?alt=")[^"]*("[^>]*art\/terminal-light\.svg")/;
+if (!find.test(page)) throw new Error('README.md has no terminal picture');
+writeFileSync(here('../README.md'), page.replace(find, (_, a, b) => a + said + b));

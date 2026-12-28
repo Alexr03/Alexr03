@@ -8,8 +8,7 @@ I’m a software engineer. By day I write .NET at Legal & General Investment Man
 
 <a href="https://x3.dev/x3gps"><picture><source media="(max-width: 600px)" srcset="./art/x3gps-phone.webp"><img alt="x3GPS. A GTA VI mod that lets the GPS take the sensible way, and paints arrows on the road." src="./art/x3gps.webp" width="100%"></picture></a>
 
-<a href="https://x3.dev/x3inferno"><img alt="x3Inferno. A GTA VI mod that makes crashed planes burn." src="./art/x3inferno.webp" width="49.5%"></a> <a href="https://x3.dev/x3vice"><img alt="x3Vice. A mod menu and trainer for GTA VI." src="./art/x3vice.webp" width="49.5%"></a>
-<a href="https://x3.dev/squawk"><img alt="Squawk. An air traffic control game with real London airports." src="./art/squawk.webp" width="49.5%"></a> <a href="https://x3.dev/layerlift"><img alt="LayerLift. Turns a flat logo into a multi-colour 3D print." src="./art/layerlift.webp" width="49.5%"></a>
+<a href="https://x3.dev/x3inferno"><img alt="x3Inferno. A GTA VI mod that makes crashed planes burn." src="./art/x3inferno.webp" width="50%"></a><a href="https://x3.dev/x3vice"><img alt="x3Vice. A mod menu and trainer for GTA VI." src="./art/x3vice.webp" width="50%"></a><a href="https://x3.dev/squawk"><img alt="Squawk. An air traffic control game with real London airports." src="./art/squawk.webp" width="50%"></a><a href="https://x3.dev/layerlift"><img alt="LayerLift. Turns a flat logo into a multi-colour 3D print." src="./art/layerlift.webp" width="50%"></a>
 
 ### The mods folder
 

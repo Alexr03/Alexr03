@@ -15,7 +15,8 @@ h2{font:700 76px/1 Chakra;transform:skewX(-10deg);transform-origin:0 100%;letter
 .t{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:20px}
 .blue{--fg:#08090d;background:#008cff}.ink{--fg:#e9eef8;background:#08090d}.sea{--fg:#e9eef8;background:#0b1d38}
 .phone .p{width:480px;height:440px;font-size:23px;line-height:1.32}.phone h2{font-size:56px}.phone .t{inset:auto 24px 24px;gap:12px;justify-content:flex-end}
-.tile{width:596px;height:336px}.tile h2{position:absolute;left:28px;bottom:22px;font-size:68px;z-index:2}`;
+
+.pair{width:600px;padding-right:8px}.pair.r{padding:0 0 0 8px}.tile{width:592px;height:336px}.tile h2{position:absolute;left:28px;bottom:22px;font-size:68px;z-index:2}`;
 
 // [file, colour, name, words, picture side, picture css, phone picture css]
 const wide = [
@@ -36,8 +37,8 @@ for (const [file, name, tone, pic] of [
 	['x3inferno', '<b>x3</b>Inferno', 'ink', ['inferno', 'left:0;top:-30px;width:600px']],
 	['x3vice', '<b>x3</b>Vice', 'ink', ['x3vice', 'left:-400px;top:-46px;width:1000px']],
 	['squawk', 'Squawk', 'ink', ['squawk-dusk', 'left:-20px;top:-20px;width:680px']],
-	['layerlift', 'LayerLift', 'ink', ['layerlift', 'left:-250px;top:-110px;width:900px']]
-]) html.push([file, `<div class="p tile ${tone}"><div class="shot" style="clip-path:polygon(0 0,100% 0,100% 56%,0 76%)">${pics([pic])}</div><i class="bg" style="background:#008cff;clip-path:polygon(0 76%,100% 56%,100% 58%,0 78%)"></i><h2>${name}</h2></div>`, 1.5]);
+	['layerlift', 'LayerLift', 'ink', ['layerlift', 'left:-150px;top:-96px;width:760px']]
+]) html.push([file, `<div class="cut pair ${file === 'x3vice' || file === 'layerlift' ? 'r' : ''}"><div class="p tile ${tone}"><div class="shot" style="clip-path:polygon(0 0,100% 0,100% 56%,0 76%)">${pics([pic])}</div><i class="bg" style="background:#008cff;clip-path:polygon(0 76%,100% 56%,100% 58%,0 78%)"></i><h2>${name}</h2></div></div>`, 1.5]);
 
 (async () => {
 	const browser = await chromium.launch();
@@ -45,7 +46,7 @@ for (const [file, name, tone, pic] of [
 		const page = await browser.newPage({ viewport: { width: 1300, height: 600 }, deviceScaleFactor: scale });
 		await page.setContent(`<style>${css}</style>${body}`);
 		await page.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));
-		const png = await page.locator('.p').screenshot({ omitBackground: true });
+		const png = await page.locator('.cut, .p').first().screenshot({ omitBackground: true });
 		// the browser turns it into WebP, which keeps the see-through corners
 		const webp = await page.evaluate(async (b64) => {
 			const i = new Image();

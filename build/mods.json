@@ -1,7 +1,12 @@
 {
 	"x3GPS": {
-		"downloads": 49262,
+		"downloads": 54882,
 		"releases": [
+			{
+				"tag": "v0.5.0",
+				"date": "2026-12-30",
+				"note": "Several stops on one route"
+			},
 			{
 				"tag": "v0.4.0",
 				"date": "2026-12-27",
@@ -40,7 +45,7 @@
 		]
 	},
 	"x3Vice": {
-		"downloads": 1507,
+		"downloads": 1573,
 		"releases": [
 			{
 				"tag": "v0.5.0",
@@ -75,7 +80,7 @@
 		]
 	},
 	"x3Inferno": {
-		"downloads": 4219,
+		"downloads": 5036,
 		"releases": [
 			{
 				"tag": "v0.1.0",
@@ -85,7 +90,7 @@
 		]
 	},
 	"x3Console": {
-		"downloads": 366,
+		"downloads": 387,
 		"releases": [
 			{
 				"tag": "v0.1.1",
